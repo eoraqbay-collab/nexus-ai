@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI — Smart Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080914;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+header {
+  padding: 20px;
+  border-bottom: 1px solid #252640;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#8055ff,#00c9ff);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 21px;
+}
+.brand { font-size: 21px; font-weight: bold; }
+.brand span { color: #a78bfa; }
+.status { color: #8d91a8; font-size: 12px; margin-top: 4px; }
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 30px 18px;
+}
+.welcome { text-align: center; margin: 65px 0 35px; }
+.welcome h1 { font-size: 36px; margin-bottom: 12px; }
+.welcome h1 span {
+  background: linear-gradient(90deg,#a78bfa,#38bdf8);
+  color: transparent;
+  background-clip: text;
+}
+.welcome p { color: #9296ad; line-height: 1.6; }
+#chat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+.message {
+  padding: 14px 17px;
+  border-radius: 17px;
+  max-width: 90%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.user {
+  align-self: flex-end;
+  background: #39306a;
+}
+.bot {
+  align-self: flex-start;
+  background: #17192a;
+  border: 1px solid #292b43;
+}
+.input-area {
+  position: sticky;
+  bottom: 10px;
+  background: #111323;
+  border: 1px solid #393953;
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+}
+textarea {
+  flex: 1;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 16px;
+  min-height: 42px;
+  padding: 10px;
+}
+button {
+  background: linear-gradient(135deg,#8155ff,#3978ff);
+  color: white;
+  border: none;
+  border-radius: 13px;
+  padding: 12px 17px;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:active { opacity: .7; }
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.actions button {
+  background: #17192a;
+  border: 1px solid #30324b;
+}
+footer {
+  text-align: center;
+  color: #62677f;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">N</div>
+  <div>
+    <div class="brand">NEXUS <span>AI</span></div>
+    <div class="status">● Your smart assistant</div>
+  </div>
+</header>
+
+<main>
+  <section class="welcome" id="welcome">
+    <h1>Hello, <span>I'm NEXUS</span></h1>
+    <p>Твой умный помощник. Задавай вопросы,<br>изучай новое и создавай идеи.</p>
+  </section>
+
+  <div id="chat"></div>
+
+  <div class="input-area">
+    <textarea id="question" placeholder="Напиши сообщение..." rows="1"></textarea>
+    <button onclick="sendMessage()">➤</button>
+  </div>
+
+  <div class="actions">
+    <button onclick="newChat()">＋ Новый чат</button>
+  </div>
+</main>
+
+<footer>NEXUS AI © 2026 · Your intelligent assistant</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("question");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  document.getElementById("welcome").style.display = "none";
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "Привет! Я NEXUS AI. Сейчас я работаю в демонстрационном режиме. Подключение настоящего искусственного интеллекта будет следующим этапом!",
+      "bot"
+    );
+  }, 500);
+}
+
+function newChat() {
+  chat.innerHTML = "";
+  document.getElementById("welcome").style.display = "block";
+}
+
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+</body>
+</html>
